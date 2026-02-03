@@ -1,0 +1,35 @@
+services:
+  hotel-db:
+    image: postgres:latest
+    container_name: hotel-db-container
+    restart: always
+    ports:
+      - "5435:5432"
+    environment:
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: Postgresql1995!
+      POSTGRES_DB: bookitHotel
+    networks:
+      - auth-network
+  app:
+    build: .
+    container_name: hotel-app-container
+    ports:
+      - "5052:5052"
+    environment:
+      - DB_HOST=hotel-db
+      - DB_PORT=5432
+      - DB_USER=postgres
+      - DB_PASSWORD=Postgresql1995!
+      - DB_NAME=bookitHotel
+    volumes:
+      - ./uploads:/app/uploads
+    depends_on:
+      - hotel-db
+    restart: always
+    networks:
+      - auth-network
+
+networks:
+  auth-network:
+    external: true
